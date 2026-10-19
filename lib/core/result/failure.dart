@@ -7,7 +7,19 @@ abstract class Failure {
 }
 
 class DatabaseFailure extends Failure {
-  const DatabaseFailure([super.message = 'Erro ao acessar o banco de dados local.']);
+  const DatabaseFailure([super.message = 'Erro ao acessar o banco de dados remoto.']);
+}
+
+class AuthFailure extends Failure {
+  const AuthFailure([super.message = 'Falha na autenticação.']);
+}
+
+class PermissionFailure extends Failure {
+  const PermissionFailure([super.message = 'Você não tem permissão para executar esta ação.']);
+}
+
+class LocalStorageFailure extends Failure {
+  const LocalStorageFailure([super.message = 'Erro ao acessar o armazenamento local.']);
 }
 
 class ValidationFailure extends Failure {

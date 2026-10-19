@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../../domain/entities/student.dart';
+import '../../core/utils/formatters.dart';
+import '../../domain/entities/ranking_entry.dart';
 
 class RankingTile extends StatelessWidget {
   const RankingTile({
     super.key,
     required this.position,
-    required this.student,
+    required this.entry,
+    required this.mostrarQuantidade,
     required this.onTap,
   });
 
   final int position;
-  final Student student;
+  final RankingEntry entry;
+
+  final bool mostrarQuantidade;
   final VoidCallback onTap;
 
   static const Map<int, Color> _medalColors = {
@@ -25,7 +29,14 @@ class RankingTile extends StatelessWidget {
     final theme = Theme.of(context);
     final isTopThree = position <= 3;
     final medalColor = _medalColors[position];
-    final hasNickname = student.nickname != null && student.nickname!.isNotEmpty;
+    final pessoa = entry.pessoa;
+
+    final quantidade = entry.quantidadeAvaliacoes;
+    final detalhes = [
+      if (pessoa.temApelido) '"${pessoa.apelido}"',
+      '${pessoa.curso} · ${pessoa.turma}',
+      if (mostrarQuantidade) '$quantidade ${quantidade == 1 ? 'avaliação' : 'avaliações'}',
+    ].join(' · ');
 
     return Card(
       elevation: isTopThree ? 3 : 1,
@@ -43,13 +54,14 @@ class RankingTile extends StatelessWidget {
           ),
         ),
         title: Text(
-          student.name,
+          pessoa.nome,
           style: TextStyle(fontWeight: isTopThree ? FontWeight.bold : FontWeight.normal),
         ),
-        subtitle: Text(
-          '${hasNickname ? '"${student.nickname}" · ' : ''}${student.course} · ${student.classYear}',
+        subtitle: Text(detalhes),
+        trailing: Text(
+          '${formatPontuacao(entry.pontuacao)} pts',
+          style: theme.textTheme.titleMedium,
         ),
-        trailing: Text('${student.totalScore} pts', style: theme.textTheme.titleMedium),
       ),
     );
   }

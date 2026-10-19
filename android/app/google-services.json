@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "894380136735",
+    "project_id": "piramid-game-9d38f",
+    "storage_bucket": "piramid-game-9d38f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:894380136735:android:6f90ce7b2f66eb2118782a",
+        "android_client_info": {
+          "package_name": "com.example.piramid_game_ifpr"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "894380136735-8r27hqkpvaa4aolc5ppgp0ojdmbdasb2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.piramid_game_ifpr",
+            "certificate_hash": "7d694234492e840869928a907ba9c27ae0365a96"
+          }
+        },
+        {
+          "client_id": "894380136735-i9g0bus3u5olusvcdta2nu3b0uk7imo8.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNdpGqEGOjRn5dMTyq9YyBVznzrcvED-4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "894380136735-i9g0bus3u5olusvcdta2nu3b0uk7imo8.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "894380136735-h9u4e5735r8t3eesunrt4plm49kpr3pp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.piramidGameIfpr"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

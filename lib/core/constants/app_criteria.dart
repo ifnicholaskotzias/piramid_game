@@ -18,91 +18,90 @@ class AppCriteria {
       key: 'resenha',
       title: 'Resenha',
       description:
-          'Mede o quanto o aluno anima a turma, puxa conversa e contribui para deixar o ambiente mais descontraído.',
+          'Mede o quanto a pessoa anima a turma, puxa conversa e contribui para deixar o ambiente mais descontraído.',
     ),
     PopularityCriterion(
-      key: 'presenca_vip',
+      key: 'presencaVip',
       title: 'Presença VIP',
       description:
-          'Avalia o quanto o aluno é lembrado, percebido ou reconhecido pelos colegas no dia a dia da turma.',
+          'Avalia o quanto a pessoa é lembrada, percebida ou reconhecida pelos colegas no dia a dia.',
     ),
     PopularityCriterion(
       key: 'aura',
       title: 'Aura',
       description:
-          'Representa a energia geral do aluno, incluindo presença, estilo, jeito de ser e impacto causado no ambiente.',
+          'Representa a energia geral da pessoa: presença, estilo, jeito de ser e impacto que causa no ambiente.',
     ),
     PopularityCriterion(
-      key: 'modo_parceiro',
+      key: 'modoParceiro',
       title: 'Modo Parceiro',
       description:
-          'Mede o quanto o aluno ajuda os colegas, colabora nas atividades e demonstra espírito de parceria.',
+          'Mede o quanto ajuda os colegas, colabora nas atividades e demonstra espírito de parceria.',
     ),
     PopularityCriterion(
-      key: 'carisma_natural',
+      key: 'carismaNatural',
       title: 'Carisma Natural',
-      description:
-          'Avalia a facilidade do aluno para socializar, conversar e criar boas relações com os colegas.',
+      description: 'Avalia a facilidade para socializar, conversar e criar boas relações.',
     ),
     PopularityCriterion(
-      key: 'humor_de_milhoes',
+      key: 'humorDeMilhoes',
       title: 'Humor de Milhões',
       description:
-          'Representa o quanto o aluno contribui com bom humor, brincadeiras saudáveis e momentos divertidos.',
+          'Representa o quanto contribui com bom humor, brincadeiras saudáveis e momentos divertidos.',
     ),
     PopularityCriterion(
-      key: 'energia_de_grupo',
+      key: 'energiaDeGrupo',
       title: 'Energia de Grupo',
       description:
-          'Mede a participação do aluno em trabalhos, eventos, jogos, dinâmicas e atividades coletivas da turma.',
+          'Mede a participação em trabalhos, eventos, jogos, dinâmicas e atividades coletivas.',
     ),
     PopularityCriterion(
-      key: 'criatividade_caotica',
+      key: 'criatividadeCaotica',
       title: 'Criatividade Caótica',
       description:
-          'Avalia a capacidade do aluno de ter ideias diferentes, soluções inesperadas e comentários geniais.',
+          'Avalia a capacidade de apresentar ideias diferentes, soluções inesperadas e comentários geniais.',
     ),
     PopularityCriterion(
-      key: 'modo_atleta',
+      key: 'modoAtleta',
       title: 'Modo Atleta',
       description:
-          'Representa a aptidão esportiva, a disposição física e o espírito competitivo saudável do aluno.',
+          'Representa aptidão esportiva, disposição física e espírito competitivo saudável.',
     ),
     PopularityCriterion(
-      key: 'talento_de_palco',
+      key: 'talentoDePalco',
       title: 'Talento de Palco',
       description:
-          'Mede a aptidão artística do aluno, como música, canto, instrumentos, dança, ritmo ou presença em apresentações.',
+          'Mede aptidão artística, como música, canto, instrumentos, dança, ritmo ou presença em apresentações.',
     ),
     PopularityCriterion(
-      key: 'drip_escolar',
+      key: 'dripEscolar',
       title: 'Drip Escolar',
       description:
-          'Avalia o estilo pessoal do aluno, considerando roupas, tênis, cabelo, acessórios e presença visual.',
+          'Avalia o estilo pessoal, considerando roupas, tênis, cabelo, acessórios e presença visual.',
     ),
     PopularityCriterion(
-      key: 'coracao_de_dorama',
+      key: 'coracaoDeDorama',
       title: 'Coração de Dorama',
       description:
-          'Representa o carisma afetivo, a gentileza e a vibe de protagonista romântico, sem expor relacionamentos reais.',
+          'Representa carisma afetivo, gentileza e aquela vibe de protagonista romântico, sem expor relacionamentos reais.',
     ),
     PopularityCriterion(
-      key: 'queridinho_dos_professores',
+      key: 'queridinhoProfessores',
       title: 'Queridinho dos Professores',
       description:
-          'Mede a boa relação do aluno com os professores, considerando respeito, participação, educação e responsabilidade.',
+          'Mede a boa relação com os professores, considerando respeito, participação, educação e responsabilidade.',
     ),
     PopularityCriterion(
-      key: 'cerebro_turbo',
+      key: 'cerebroTurbo',
       title: 'Cérebro Turbo',
       description:
           'Avalia o desempenho nos estudos, a facilidade para aprender, resolver problemas e se destacar academicamente.',
     ),
     PopularityCriterion(
-      key: 'caos_controlado',
+      key: 'caosControlado',
       title: 'Caos Controlado',
       description:
-          'Mede o quanto o aluno é bagunceiro, zoeiro ou imprevisível, mas ainda dentro dos limites do respeito e da convivência saudável.',
+          'Mede o quanto a pessoa é bagunceira, zoeira ou imprevisível, mas ainda dentro dos limites do respeito e da convivência saudável.',
     ),
   ];
 
@@ -111,6 +110,10 @@ class AppCriteria {
   static const int totalCriteria = 15;
   static const int minTotalScore = totalCriteria * minStars;
   static const int maxTotalScore = totalCriteria * maxStars;
+
+  static List<String> get keys => [for (final c in all) c.key];
+
+  static bool isValidKey(String key) => all.any((c) => c.key == key);
 
   static PopularityCriterion byKey(String key) {
     return all.firstWhere(
