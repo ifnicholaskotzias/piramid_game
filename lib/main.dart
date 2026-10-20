@@ -1,91 +1,84 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:signals_flutter/signals_flutter.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
+import 'app/app_container.dart';
 import 'core/theme/app_theme.dart';
-import 'data/repositories/settings_repository_impl.dart';
-import 'data/repositories/student_repository_impl.dart';
-import 'data/services/sqflite_database_service.dart';
-import 'domain/facade/student_facade.dart';
-import 'domain/usecases/calculate_ranking_usecase.dart';
-import 'domain/usecases/change_theme_usecase.dart';
-import 'domain/usecases/delete_student_usecase.dart';
-import 'domain/usecases/get_all_students_usecase.dart';
-import 'domain/usecases/get_student_by_id_usecase.dart';
-import 'domain/usecases/load_initial_data_usecase.dart';
-import 'domain/usecases/load_saved_theme_usecase.dart';
-import 'domain/usecases/register_student_usecase.dart';
-import 'domain/usecases/update_student_usecase.dart';
+import 'firebase_options.dart';
 import 'presentation/routes/app_router.dart';
 import 'presentation/scope/app_scope.dart';
+import 'presentation/scope/view_model_factory.dart';
+import 'presentation/viewmodels/auth_viewmodel.dart';
 import 'presentation/viewmodels/theme_viewmodel.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  if (kIsWeb) {
-    databaseFactory = databaseFactoryFfiWeb;
-  }
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  final databaseService = SqfliteDatabaseService();
-  await databaseService.init();
+  final container = AppContainer.firebase();
 
-  final studentRepository = StudentRepositoryImpl(databaseService);
-  final settingsRepository = SettingsRepositoryImpl(databaseService);
+  final authViewModel = AuthViewModel(container.authFacade);
+  final themeViewModel = ThemeViewModel(container.temaFacade);
+  await themeViewModel.carregarTemaCommand.execute();
 
-  final getAllStudentsUseCase = GetAllStudentsUseCase(studentRepository);
-  final loadSavedThemeUseCase = LoadSavedThemeUseCase(settingsRepository);
+  final viewModels = ViewModelFactory(
+    authFacade: container.authFacade,
+    pessoaFacade: container.pessoaFacade,
+    avaliacaoFacade: container.avaliacaoFacade,
+    rankingFacade: container.rankingFacade,
+  );
 
-  final facade = StudentFacade(
-    registerStudentUseCase: RegisterStudentUseCase(studentRepository),
-    updateStudentUseCase: UpdateStudentUseCase(studentRepository),
-    deleteStudentUseCase: DeleteStudentUseCase(studentRepository),
-    getAllStudentsUseCase: getAllStudentsUseCase,
-    getStudentByIdUseCase: GetStudentByIdUseCase(studentRepository),
-    calculateRankingUseCase: CalculateRankingUseCase(studentRepository),
-    changeThemeUseCase: ChangeThemeUseCase(settingsRepository),
-    loadSavedThemeUseCase: loadSavedThemeUseCase,
-    loadInitialDataUseCase: LoadInitialDataUseCase(
-      getAllStudents: getAllStudentsUseCase,
-      loadSavedTheme: loadSavedThemeUseCase,
+  runApp(
+    PiramidGameApp(
+      authViewModel: authViewModel,
+      themeViewModel: themeViewModel,
+      viewModels: viewModels,
     ),
   );
-
-  final themeViewModel = ThemeViewModel(facade);
-  final initialDataResult = await facade.loadInitialData();
-  initialDataResult.fold(
-    onSuccess: (data) => themeViewModel.setInitial(data.isDarkTheme),
-    onFailure: (_) => themeViewModel.setInitial(false),
-  );
-
-  runApp(PiramidGameApp(facade: facade, themeViewModel: themeViewModel));
 }
 
-class PiramidGameApp extends StatelessWidget {
+class PiramidGameApp extends StatefulWidget {
   const PiramidGameApp({
     super.key,
-    required this.facade,
+    required this.authViewModel,
     required this.themeViewModel,
+    required this.viewModels,
   });
 
-  final StudentFacade facade;
+  final AuthViewModel authViewModel;
   final ThemeViewModel themeViewModel;
+  final ViewModelFactory viewModels;
+
+  @override
+  State<PiramidGameApp> createState() => _PiramidGameAppState();
+}
+
+class _PiramidGameAppState extends State<PiramidGameApp> {
+  late final GoRouter _router = AppRouter.create(widget.authViewModel);
+
+  @override
+  void dispose() {
+    _router.dispose();
+    widget.authViewModel.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return AppScope(
-      facade: facade,
-      themeViewModel: themeViewModel,
+      authViewModel: widget.authViewModel,
+      themeViewModel: widget.themeViewModel,
+      viewModels: widget.viewModels,
       child: Watch((context) {
         return MaterialApp.router(
-          title: 'PiramidGame IFPR',
+          title: 'PiramidGame IFPR-Pgua',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
-          themeMode: themeViewModel.themeMode,
-          routerConfig: AppRouter.router,
+          themeMode: widget.themeViewModel.themeMode,
+          routerConfig: _router,
         );
       }),
     );

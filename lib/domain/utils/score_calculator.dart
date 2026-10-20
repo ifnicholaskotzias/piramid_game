@@ -1,9 +1,7 @@
-import '../entities/student_rating.dart';
-
 class ScoreCalculator {
   ScoreCalculator._();
 
-  static int calculateTotalScore(List<StudentRating> ratings) {
-    return ratings.fold<int>(0, (sum, rating) => sum + rating.score);
+  static int calculateTotalScore(Map<String, int> notas) {
+    return notas.values.fold<int>(0, (sum, nota) => sum + nota);
   }
 }

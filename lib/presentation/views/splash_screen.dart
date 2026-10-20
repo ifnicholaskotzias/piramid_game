@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../scope/app_scope.dart';
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -9,12 +11,27 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  bool _started = false;
+
   @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) context.go('/home');
-    });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_started) {
+      _started = true;
+      _iniciar();
+    }
+  }
+
+  Future<void> _iniciar() async {
+    final auth = AppScope.of(context).authViewModel;
+
+    await Future.wait<Object?>([
+      auth.verificarAutenticacaoCommand.execute(),
+      Future<void>.delayed(const Duration(milliseconds: 1500)),
+    ]);
+
+    if (!mounted) return;
+    context.go(auth.autenticado ? '/home' : '/login');
   }
 
   @override
@@ -31,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen> {
               Icon(Icons.emoji_events_rounded, size: 96, color: theme.colorScheme.onPrimary),
               const SizedBox(height: 24),
               Text(
-                'PiramidGame IFPR',
+                'PiramidGame IFPR-Pgua',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: theme.colorScheme.onPrimary,
@@ -40,7 +57,15 @@ class _SplashScreenState extends State<SplashScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Ranking de Popularidade dos Alunos\nIFPR – Campus Paranaguá',
+                'IFPR – Campus Paranaguá',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.onPrimary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Descubra quem domina o Nível Lenda do campus.',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onPrimary.withOpacity(0.9),
