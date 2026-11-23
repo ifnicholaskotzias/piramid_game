@@ -10,7 +10,7 @@ services → repositories → use cases → facades → viewmodels → UI
 
 | Camada | Pasta | Observação |
 |---|---|---|
-| Services | `lib/data/services` | `FirestoreService`, `FirebaseAuthService`, `FirebaseGoogleAuthService`, `SharedPreferencesService` |
+| Services | `lib/data/services` | `FirestoreService`, `FirebaseAuthService`, `FirebaseGoogleAuthService`, `FirebasePessoaPhotoStorageService`, `SharedPreferencesService` |
 | Repositories | `lib/data/repositories` (impl) e `lib/domain/repositories` (contratos) | Auth, Pessoa, Avaliacao, Ranking, Preference |
 | Use cases | `lib/domain/usecases` | Regras de negócio (autoavaliação, 1 avaliação por usuário+pessoa, rankings) |
 | Facades | `lib/domain/facade` | `AuthFacade`, `PessoaFacade`, `AvaliacaoFacade`, `RankingFacade`, `TemaFacade` |
@@ -34,7 +34,9 @@ Nada acima dos services conhece Firebase:
 1. Crie um projeto no [Firebase Console](https://console.firebase.google.com).
 2. Ative **Authentication → Sign-in method**: *E-mail/senha* e *Google*.
 3. Crie o banco **Cloud Firestore** e publique as regras de `firestore.rules`.
-4. Este zip não traz as pastas de plataforma. Na raiz do projeto:
+4. Ative **Storage** no Firebase Console e publique as regras de `storage.rules`
+   (o `firebase.json` já aponta para esse arquivo).
+5. Este zip não traz as pastas de plataforma. Na raiz do projeto:
    ```bash
    flutter create . --platforms=android,ios,web
    dart pub global activate flutterfire_cli
@@ -42,18 +44,20 @@ Nada acima dos services conhece Firebase:
    flutter pub get
    flutter run
    ```
-5. Android: cadastre o **SHA-1** do seu keystore no Firebase (necessário para o login Google).
-6. Web: adicione o domínio em *Authentication → Settings → Authorized domains*.
+6. Android: cadastre o **SHA-1** do seu keystore no Firebase (necessário para o login Google).
+7. Web: adicione o domínio em *Authentication → Settings → Authorized domains*.
 
 ## Estrutura do Firestore
 
 ```
 usuarios/{uid}              nome, email, foto, provider
-pessoas/{id}                nome, apelido, curso, turma, dataNascimento, criadoPor, usuarioUid?
+pessoas/{id}                nome, apelido, curso, turma, dataNascimento, criadoPor, usuarioUid?, fotoUrl?
 avaliacoes/{uid}_{pessoaId} avaliadorUid, pessoaId, <15 critérios 1..5>, pontuacaoTotal, dataAvaliacao
 ```
 
 O id determinístico da avaliação garante **uma avaliação ativa por usuário e pessoa**.
+Fotos dos perfis são armazenadas no Firebase Storage; somente quem cadastrou a pessoa
+pode enviar ou substituir sua foto.
 
 ## Testes
 

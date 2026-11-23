@@ -28,6 +28,7 @@ Future<void> main() async {
     pessoaFacade: container.pessoaFacade,
     avaliacaoFacade: container.avaliacaoFacade,
     rankingFacade: container.rankingFacade,
+    pessoaPhotoStorage: container.pessoaPhotoStorage,
   );
 
   runApp(

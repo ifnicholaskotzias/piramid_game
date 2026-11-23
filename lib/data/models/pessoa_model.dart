@@ -13,6 +13,7 @@ class PessoaMapper {
       dataNascimento: _toDate(map['dataNascimento']),
       criadoPor: (map['criadoPor'] as String?) ?? '',
       usuarioUid: map['usuarioUid'] as String?,
+      fotoUrl: map['fotoUrl'] as String?,
     );
   }
 
@@ -25,6 +26,7 @@ class PessoaMapper {
       'dataNascimento': pessoa.dataNascimento,
       'criadoPor': pessoa.criadoPor,
       'usuarioUid': pessoa.usuarioUid,
+      'fotoUrl': pessoa.fotoUrl,
     };
   }
 

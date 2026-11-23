@@ -13,7 +13,8 @@ class AlterarPessoaUseCase {
   Future<Result<void>> call(Pessoa pessoa, {bool souEu = false}) async {
     final usuario = _authRepository.usuarioAtual;
     if (usuario == null) {
-      return const Result.failure(AuthFailure('Faça login para alterar pessoas.'));
+      return const Result.failure(
+          AuthFailure('Faça login para alterar pessoas.'));
     }
 
     final id = pessoa.id;
@@ -24,7 +25,8 @@ class AlterarPessoaUseCase {
     }
 
     final atualResult = await _pessoaRepository.buscarPorId(id);
-    if (atualResult.isFailure) return Result.failure(atualResult.failureOrNull!);
+    if (atualResult.isFailure)
+      return Result.failure(atualResult.failureOrNull!);
     final atual = atualResult.dataOrNull!;
 
     if (atual.criadoPor != usuario.uid) {
@@ -42,6 +44,7 @@ class AlterarPessoaUseCase {
       dataNascimento: pessoa.dataNascimento,
       criadoPor: atual.criadoPor,
       usuarioUid: souEu ? usuario.uid : null,
+      fotoUrl: pessoa.fotoUrl,
     );
 
     final erro = PessoaValidator.validate(paraSalvar);
@@ -50,11 +53,12 @@ class AlterarPessoaUseCase {
     if (souEu) {
       final lista = await _pessoaRepository.listar();
       if (lista.isFailure) return Result.failure(lista.failureOrNull!);
-      final jaVinculada =
-          lista.dataOrNull!.any((p) => p.usuarioUid == usuario.uid && p.id != id);
+      final jaVinculada = lista.dataOrNull!
+          .any((p) => p.usuarioUid == usuario.uid && p.id != id);
       if (jaVinculada) {
         return const Result.failure(
-          ValidationFailure('Você já possui outra pessoa vinculada ao seu usuário.'),
+          ValidationFailure(
+              'Você já possui outra pessoa vinculada ao seu usuário.'),
         );
       }
     }

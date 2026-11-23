@@ -6,9 +6,11 @@ import '../data/repositories/ranking_repository_impl.dart';
 import '../data/services/auth_service.dart';
 import '../data/services/document_database_service.dart';
 import '../data/services/firebase_auth_service.dart';
+import '../data/services/firebase_pessoa_photo_storage_service.dart';
 import '../data/services/firestore_service.dart';
 import '../data/services/google_auth_service.dart';
 import '../data/services/local_storage_service.dart';
+import '../data/services/pessoa_photo_storage_service.dart';
 import '../data/services/shared_preferences_service.dart';
 import '../domain/facade/auth_facade.dart';
 import '../domain/facade/avaliacao_facade.dart';
@@ -42,6 +44,7 @@ class AppContainer {
     required AuthService authService,
     required GoogleAuthService googleAuthService,
     required LocalStorageService localStorage,
+    required this.pessoaPhotoStorage,
   }) {
     // Repositories
     final authRepository = AuthRepositoryImpl(
@@ -56,7 +59,8 @@ class AppContainer {
     final preferenceRepository = PreferenceRepositoryImpl(localStorage);
 
     // Use cases
-    final verificarAutoavaliacao = VerificarAutoavaliacaoUseCase(authRepository);
+    final verificarAutoavaliacao =
+        VerificarAutoavaliacaoUseCase(authRepository);
 
     // Facades
     authFacade = AuthFacade(
@@ -64,7 +68,8 @@ class AppContainer {
       cadastrarUsuario: CadastrarUsuarioUseCase(authRepository),
       autenticarEmailSenha: AutenticarEmailSenhaUseCase(authRepository),
       autenticarGoogle: AutenticarGoogleUseCase(authRepository),
-      verificarUsuarioAutenticado: VerificarUsuarioAutenticadoUseCase(authRepository),
+      verificarUsuarioAutenticado:
+          VerificarUsuarioAutenticadoUseCase(authRepository),
       realizarLogout: RealizarLogoutUseCase(authRepository),
       obterUltimoEmail: ObterUltimoEmailUseCase(authRepository),
     );
@@ -72,7 +77,8 @@ class AppContainer {
     pessoaFacade = PessoaFacade(
       cadastrarPessoa: CadastrarPessoaUseCase(pessoaRepository, authRepository),
       alterarPessoa: AlterarPessoaUseCase(pessoaRepository, authRepository),
-      removerPessoa: RemoverPessoaUseCase(pessoaRepository, avaliacaoRepository, authRepository),
+      removerPessoa: RemoverPessoaUseCase(
+          pessoaRepository, avaliacaoRepository, authRepository),
       buscarTodasPessoas: BuscarTodasPessoasUseCase(pessoaRepository),
       buscarPessoaPorId: BuscarPessoaPorIdUseCase(pessoaRepository),
     );
@@ -90,14 +96,16 @@ class AppContainer {
         authRepository: authRepository,
         verificarAutoavaliacao: verificarAutoavaliacao,
       ),
-      consultarAvaliacao: ConsultarAvaliacaoUseCase(avaliacaoRepository, authRepository),
+      consultarAvaliacao:
+          ConsultarAvaliacaoUseCase(avaliacaoRepository, authRepository),
       buscarAvaliacoesDoUsuario:
           BuscarAvaliacoesDoUsuarioUseCase(avaliacaoRepository, authRepository),
       verificarAutoavaliacao: verificarAutoavaliacao,
     );
 
     rankingFacade = RankingFacade(
-      calcularRankingPessoal: CalcularRankingPessoalUseCase(rankingRepository, authRepository),
+      calcularRankingPessoal:
+          CalcularRankingPessoalUseCase(rankingRepository, authRepository),
       calcularRankingGlobal: CalcularRankingGlobalUseCase(rankingRepository),
     );
 
@@ -113,6 +121,7 @@ class AppContainer {
       authService: FirebaseAuthService(),
       googleAuthService: FirebaseGoogleAuthService(),
       localStorage: SharedPreferencesService(),
+      pessoaPhotoStorage: FirebasePessoaPhotoStorageService(),
     );
   }
 
@@ -121,4 +130,5 @@ class AppContainer {
   late final AvaliacaoFacade avaliacaoFacade;
   late final RankingFacade rankingFacade;
   late final TemaFacade temaFacade;
+  final PessoaPhotoStorageService pessoaPhotoStorage;
 }

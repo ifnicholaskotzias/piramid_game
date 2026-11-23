@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/utils/formatters.dart';
 import '../../domain/entities/pessoa.dart';
 import '../../domain/entities/ranking_entry.dart';
+import 'pessoa_avatar.dart';
 
 class PessoaListTile extends StatelessWidget {
   const PessoaListTile({
@@ -30,6 +31,7 @@ class PessoaListTile extends StatelessWidget {
     return Card(
       child: ListTile(
         onTap: onTap,
+        leading: PessoaAvatar(pessoa: pessoa),
         title: Text(pessoa.nome),
         subtitle: Text(
           '${pessoa.temApelido ? '"${pessoa.apelido}" · ' : ''}${pessoa.curso} · ${pessoa.turma}',
@@ -41,7 +43,9 @@ class PessoaListTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  nivelLenda == null ? '—' : formatPontuacao(nivelLenda!.pontuacao),
+                  nivelLenda == null
+                      ? '—'
+                      : formatPontuacao(nivelLenda!.pontuacao),
                   style: theme.textTheme.titleMedium,
                 ),
                 Text('Nível Lenda', style: theme.textTheme.bodySmall),

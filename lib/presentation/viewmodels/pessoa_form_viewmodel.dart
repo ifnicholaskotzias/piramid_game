@@ -18,6 +18,7 @@ class PessoaFormViewModel {
   final Signal<String?> editingId = signal(null);
   final Signal<String> nome = signal('');
   final Signal<String> apelido = signal('');
+  final Signal<String?> fotoUrl = signal(null);
   final Signal<String> curso = signal(AppCourses.all.first);
   final Signal<int?> turma = signal(null);
   final Signal<DateTime?> dataNascimento = signal(null);
@@ -37,6 +38,7 @@ class PessoaFormViewModel {
         editingId.value = p.id;
         nome.value = p.nome;
         apelido.value = p.apelido ?? '';
+        fotoUrl.value = p.fotoUrl;
         curso.value = p.curso;
         turma.value = p.turma;
         dataNascimento.value = p.dataNascimento;
@@ -57,10 +59,13 @@ class PessoaFormViewModel {
       turma: turma.value ?? 0,
       dataNascimento: dataNascimento.value ?? DateTime.now(),
       criadoPor: '',
+      fotoUrl: fotoUrl.value,
     );
   }
 
-  Future<Result<String>> _cadastrar() => _facade.cadastrar(_montarPessoa(), souEu: souEu.value);
+  Future<Result<String>> _cadastrar() =>
+      _facade.cadastrar(_montarPessoa(), souEu: souEu.value);
 
-  Future<Result<void>> _alterar() => _facade.alterar(_montarPessoa(), souEu: souEu.value);
+  Future<Result<void>> _alterar() =>
+      _facade.alterar(_montarPessoa(), souEu: souEu.value);
 }

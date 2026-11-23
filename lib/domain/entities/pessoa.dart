@@ -9,6 +9,7 @@ class Pessoa {
   final String criadoPor;
 
   final String? usuarioUid;
+  final String? fotoUrl;
 
   const Pessoa({
     this.id,
@@ -19,6 +20,7 @@ class Pessoa {
     required this.dataNascimento,
     required this.criadoPor,
     this.usuarioUid,
+    this.fotoUrl,
   });
 
   bool get temApelido => apelido != null && apelido!.trim().isNotEmpty;
@@ -32,7 +34,9 @@ class Pessoa {
     DateTime? dataNascimento,
     String? criadoPor,
     String? usuarioUid,
+    String? fotoUrl,
     bool limparUsuarioUid = false,
+    bool limparFotoUrl = false,
   }) {
     return Pessoa(
       id: id ?? this.id,
@@ -43,6 +47,7 @@ class Pessoa {
       dataNascimento: dataNascimento ?? this.dataNascimento,
       criadoPor: criadoPor ?? this.criadoPor,
       usuarioUid: limparUsuarioUid ? null : (usuarioUid ?? this.usuarioUid),
+      fotoUrl: limparFotoUrl ? null : (fotoUrl ?? this.fotoUrl),
     );
   }
 }
